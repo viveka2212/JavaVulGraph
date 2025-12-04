@@ -1,0 +1,6 @@
+Test Case,Vulnerability Type,CWE,Detection Status,Source,Sink
+BenchmarkTest00008,SQL Injection,89,Detected,getHeader,executeQuery
+BenchmarkTest00006,Command Injection,78,Detected,getHeader,start
+BenchmarkTest00013,XSS,79,Detected,getHeaders,setHeader
+BenchmarkTest00087,Insecure Cookie,614,Detected,N/A,setSecure(false)
+BenchmarkTest00012,LDAP Injection,90,Detected,getHeaders,search
