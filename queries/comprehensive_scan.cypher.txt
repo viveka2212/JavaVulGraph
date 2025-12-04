@@ -1,0 +1,32 @@
+// ============================================
+// Comprehensive Vulnerability Scan
+// ============================================
+
+// Master Query: Detect All Vulnerability Types at Once
+MATCH (input:CallExpression)
+WHERE input.localName IN ["getHeader", "getHeaders", "getParameter", "getCookie"]
+
+MATCH (sink:CallExpression)
+WHERE sink.localName IN [
+  "executeQuery",      // SQL Injection
+  "prepareCall",       // SQL Injection
+  "start",             // Command Injection (ProcessBuilder)
+  "println",           // XSS
+  "getWriter",         // XSS
+  "setHeader",         // XSS
+  "search",            // LDAP Injection
+  "addCookie"          // Cookie operations
+]
+
+RETURN 
+  input.localName AS inputMethod,
+  sink.localName AS sinkMethod,
+  input.code AS source,
+  sink.code AS sink,
+  CASE 
+    WHEN sink.localName IN ["executeQuery", "prepareCall"] THEN "SQL Injection"
+    WHEN sink.localName = "start" THEN "Command Injection"
+    WHEN sink.localName IN ["println", "getWriter", "setHeader"] THEN "XSS"
+    WHEN sink.localName = "search" THEN "LDAP Injection"
+    WHEN sink.localName = "addCookie" THEN "Cookie Security"
+  END AS vulnerabilityType
