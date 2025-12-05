@@ -34,7 +34,7 @@ Tested on OWASP Benchmark v1.2 with **100% detection accuracy** on 5 test cases.
 
 ### Step 1: Clone Repository
 ```bash
-git clone https://github.com/your-username/vulnerability-detection-project.git
+git clone https://github.com/viveka2212/JavaVulGraph.git
 cd vulnerability-detection-project
 ```
 
